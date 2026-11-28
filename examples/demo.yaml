@@ -1,0 +1,19 @@
+niche: space facts
+language: en
+voice:
+  name: en-US-AriaNeural
+  rate: "+0%"
+video:
+  targetSeconds: 35
+schedule:
+  frequency: daily
+  times: ["09:00"]
+  timezone: Asia/Kolkata
+providers:
+  topic: builtin
+  script: template
+  tts: auto
+  visuals: cards
+  captions: estimate
+  publisher: dry-run
+outputDir: ./output

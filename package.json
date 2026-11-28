@@ -1,0 +1,66 @@
+{
+  "name": "hushreel",
+  "version": "0.1.0",
+  "description": "Config-driven faceless short-video autopilot: topic, script, voice, visuals, captions, ffmpeg assembly, and official-API publishing.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Densa Labs",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/densa850-lab/hushreel.git"
+  },
+  "homepage": "https://github.com/densa850-lab/hushreel#readme",
+  "bugs": {
+    "url": "https://github.com/densa850-lab/hushreel/issues"
+  },
+  "keywords": [
+    "shorts",
+    "faceless",
+    "video",
+    "automation",
+    "ffmpeg",
+    "tts",
+    "youtube"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "hushreel": "./dist/cli.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "examples",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "dev": "tsx src/cli.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "prepublishOnly": "npm run build && npm test"
+  },
+  "dependencies": {
+    "@googleapis/youtube": "^40.1.0",
+    "commander": "^15.1.0",
+    "google-auth-library": "^11.3.4",
+    "node-cron": "^4.6.0",
+    "yaml": "^2.9.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  }
+}
